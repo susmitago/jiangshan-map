@@ -214,7 +214,7 @@ python3 -m http.server 8000
 
 ### Docker
 
-Build and start locally with Docker Compose, then open `http://localhost:8008` (mapped in `docker-compose.yml`, not published to a registry):
+Build and start locally with Docker Compose, then open `http://localhost:8008` (mapped in [`docker-compose.yml`](docker-compose.yml), not published to a registry):
 
 ```bash
 docker compose up -d --build
@@ -226,7 +226,7 @@ docker compose up -d --build
 <details>
 <summary>Docker image build layout & excluded files</summary>
 
-The `Dockerfile` uses a two-stage build: `node:20-alpine` builds static `topics/*.html` pages, and `nginx:alpine` serves only the runtime static assets (`index.html`, `assets/`, `css/`, `js/`, `geojson/`, `topics/`, and metadata files) from `/usr/share/nginx/html`. `.dockerignore` excludes `.git`, `.github`, `docs/`, `skills/`, `workers/`, non-runtime `data/` and `scripts/` subdirectories, Markdown files, `geojson/demo.html`, and README demo media (`assets/hero_demo_*.webp`, `assets/preview_*.webp`).
+The [`Dockerfile`](Dockerfile) uses a two-stage build: `node:20-alpine` builds static `topics/*.html` pages, and `nginx:alpine` serves only the runtime static assets (`index.html`, `assets/`, `css/`, `js/`, `geojson/`, `topics/`, and metadata files) from `/usr/share/nginx/html`. `.dockerignore` excludes `.git`, `.github`, `docs/`, `skills/`, `workers/`, non-runtime `data/` and `scripts/` subdirectories, Markdown files, `geojson/demo.html`, and README demo media (`assets/hero_demo_*.webp`, `assets/preview_*.webp`).
 
 </details>
 
